@@ -1,17 +1,11 @@
-// const PI = 3.14159;
 const PI = Math.PI;
-let sumVolume = 0;
 const WALL = 0.01;
-let diam = 0.5;
+let sumVolume = 0;
+let innerRad = 0.5/2-WALL;
 
 for(let i=1; i<=12; i++){
-    let volume = 4/3*PI*(diam/2-WALL)**3;
-    sumVolume += volume ;
-    
-    console.log(`diam ${i} =`,diam);
-    console.log(`volume ${i} =`,volume);
-    console.log(`sumVolume ${i} =`,sumVolume);
-    diam+=(WALL*2);
+    sumVolume += 4/3*PI*(innerRad)**3;
+    innerRad+=WALL;
 }
 
-// console.log(sumVolume);
+console.log(`Сума внутрішніх об'ємів шарів = ${sumVolume} м^3`);
